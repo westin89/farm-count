@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="Goat tracking system for Whitaker Farms at Second Creek">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Whitaker Farms">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>Whitaker Farms at Second Creek - Goat Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐐 Whitaker Farms at Second Creek</h1>
+            
+            <div class="pen-navigation" id="penNavigation">
+                <button class="pen-btn active" data-pen="all">All Pens</button>
+                <button class="pen-btn" data-pen="A">Pen A</button>
+                <button class="pen-btn" data-pen="B">Pen B</button>
+                <button class="pen-btn" data-pen="C">Pen C</button>
+                <button class="pen-btn" data-pen="D">Pen D</button>
+                <button class="pen-btn" data-pen="E">Pen E</button>
+                <button class="pen-btn" data-pen="F">Pen F</button>
+                <button class="pen-btn" data-pen="G">Pen G</button>
+                <button class="pen-btn" data-pen="H">Pen H</button>
+                <button class="pen-btn" data-pen="I">Pen I</button>
+                <button class="pen-btn" data-pen="J">Pen J</button>
+                <button class="settings-btn" onclick="openSettings()">⚙️ Settings</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Goats</h3>
+                    <p id="totalGoats">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Goats</h3>
+                    <p id="activeGoats">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Sold Goats</h3>
+                    <p id="soldGoats">0</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="add-goat-section">
+                <h2>Add New Goat</h2>
+                <form id="goatForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="penNumber">Pen Letter *</label>
+                            <select id="penNumber" required>
+                                <option value="">Select Pen</option>
+                                <option value="A">Pen A</option>
+                                <option value="B">Pen B</option>
+                                <option value="C">Pen C</option>
+                                <option value="D">Pen D</option>
+                                <option value="E">Pen E</option>
+                                <option value="F">Pen F</option>
+                                <option value="G">Pen G</option>
+                                <option value="H">Pen H</option>
+                                <option value="I">Pen I</option>
+                                <option value="J">Pen J</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="goatNumber">Goat Number *</label>
+                            <input type="number" id="goatNumber" min="1" required placeholder="e.g., 10">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weight">Weight (lbs)</label>
+                            <input type="number" id="weight" step="0.1" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="boughtDate">Date Bought *</label>
+                            <input type="date" id="boughtDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="boughtAmount">Bought Amount ($)</label>
+                            <input type="number" id="boughtAmount" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="soldDate">Date Sold</label>
+                            <input type="date" id="soldDate">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="soldAmount">Sold Amount ($)</label>
+                            <input type="number" id="soldAmount" step="0.01" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="notes">Notes</label>
+                            <textarea id="notes" rows="3" placeholder="Add any notes about this goat..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Add Goat</button>
+                </form>
+            </section>
+
+            <section class="goats-list-section">
+                <div class="section-header">
+                    <h2 id="penTitle">All Goats</h2>
+                    <div class="filter-group">
+                        <input type="text" id="searchBar" placeholder="Search goats (e.g., G-10)...">
+                        <label for="filterStatus">Status:</label>
+                        <select id="filterStatus">
+                            <option value="all">All</option>
+                            <option value="active">Active</option>
+                            <option value="sold">Sold</option>
+                        </select>
+                        <button onclick="printInventory()" class="btn-secondary btn-icon" title="Print Inventory">🖨️</button>
+                    </div>
+                </div>
+                
+                <div id="penStats" class="pen-stats"></div>
+                
+                <div id="goatsList" class="goats-list">
+                    <p class="empty-state">No goats added yet. Add your first goat above!</p>
+                </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSettings()">&times;</span>
+            <h2>⚙️ Settings</h2>
+            
+            <div class="settings-section">
+                <h3>📊 Financial Summary</h3>
+                <div id="financialSummary" class="financial-summary"></div>
+            </div>
+
+            <div class="settings-section">
+                <h3>💾 Backup & Restore</h3>
+                <div class="backup-buttons">
+                    <button onclick="exportData()" class="btn-secondary">📥 Export Data</button>
+                    <button onclick="document.getElementById('importFile').click()" class="btn-secondary">📤 Import Data</button>
+                    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Manage Pens</h3>
+                <div class="add-pen-form">
+                    <input type="text" id="newPenLetter" placeholder="Enter pen letter (e.g., K)" maxlength="1">
+                    <button onclick="addNewPen()" class="btn-primary">Add Pen</button>
+                </div>
+                <div id="penList" class="pen-list"></div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Danger Zone</h3>
+                <div class="danger-buttons">
+                    <button onclick="deleteAllPens()" class="btn-danger">Delete All Pens</button>
+                    <button onclick="deleteAllGoats()" class="btn-danger">Delete All Goats</button>
+                </div>
+                <p class="warning-text">⚠️ These actions cannot be undone!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+</html>
